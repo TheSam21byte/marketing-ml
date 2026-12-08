@@ -1,0 +1,993 @@
+:root {
+  /* Paleta física: papel rojo vino encuadernado, tinta negra mate y hueso cálido */
+  --ink-black: #0a0909;
+  --surface-charcoal: #141213;
+  --surface-raised: #1c181a;
+  --wine-stock: #6e1423;
+  --wine-deep: #4c0d18;
+  --wine-press: #8f1b2e;
+  --wine-hover: #a52237;
+  --bone-white: #f2ece9;
+  --stone-grey: #a3989a;
+  --ash-muted: #6e6466;
+  --rule-dark: #241f21;
+  --rule-wine: rgba(242, 236, 233, 0.16);
+
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--ink-black);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--ink-black);
+  color: var(--bone-white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bone-white);
+  outline-offset: 2px;
+}
+
+/* Estructura asimétrica de dos paneles a pantalla completa */
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+@media (max-width: 960px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel izquierdo: Bloque arquitectónico en Rojo Vino */
+.wine-poster-column {
+  background-color: var(--wine-stock);
+  background-image: linear-gradient(180deg, #741525 0%, #560e1b 100%);
+  border-right: 1px solid rgba(242, 236, 233, 0.12);
+  padding: 2.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 960px) {
+  .wine-poster-column {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--rule-wine);
+    padding: 2rem 1.5rem;
+  }
+}
+
+.poster-intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--bone-white);
+  max-width: 16ch;
+}
+
+.poster-lead {
+  margin-top: 0.85rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(242, 236, 233, 0.8);
+  max-width: 36ch;
+}
+
+/* Ficha física del cliente en construcción (sobre papel carbón oscuro dentro del panel vino) */
+.dossier-sheet {
+  background-color: var(--ink-black);
+  border-radius: 8px;
+  padding: 1.4rem 1.45rem;
+  border: 1px solid rgba(242, 236, 233, 0.14);
+  border-top: 2px solid #a8243a;
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.72);
+}
+
+.dossier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule-dark);
+  margin-bottom: 0.35rem;
+}
+
+.dossier-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--bone-white);
+}
+
+.dossier-counter {
+  font-size: 0.82rem;
+  color: var(--stone-grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.dossier-list {
+  list-style: none;
+}
+
+.dossier-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.68rem 0;
+  border-bottom: 1px solid #191617;
+}
+
+.dossier-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.2rem;
+}
+
+.dossier-field-name {
+  font-size: 0.86rem;
+  color: var(--stone-grey);
+}
+
+.dossier-value-slot {
+  position: relative;
+  overflow: hidden;
+  text-align: right;
+  min-height: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dossier-field-val {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--bone-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.dossier-field-empty {
+  font-size: 0.85rem;
+  color: #4f4648;
+}
+
+.dossier-affinity {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.affinity-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--stone-grey);
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.affinity-track {
+  height: 5px;
+  background-color: #1f1b1c;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+
+.affinity-fill {
+  height: 100%;
+  background-color: var(--wine-hover);
+}
+
+/* Pie del panel vino */
+.poster-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-wine);
+  font-size: 0.84rem;
+  color: rgba(242, 236, 233, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panel derecho: Mesa de trabajo en Negro Mate */
+.workbench-column {
+  background-color: var(--ink-black);
+  padding: 2.5rem clamp(1.5rem, 4.5vw, 4.5rem) 4.5rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Navegación superior sobria con indicador deslizante */
+.workbench-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule-dark);
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--surface-charcoal);
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule-dark);
+}
+
+.nav-item-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--stone-grey);
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.18s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-item-btn:hover {
+  color: var(--bone-white);
+}
+
+.nav-item-btn.is-active {
+  color: var(--bone-white);
+}
+
+.nav-active-pill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--wine-stock);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+/* Formulario sin cajas redundantes: divisiones limpias sobre el lienzo negro */
+.survey-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.question-block {
+  padding: 1.85rem 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.question-block:first-of-type {
+  padding-top: 0.25rem;
+}
+
+.question-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.question-label {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--bone-white);
+}
+
+.question-hint {
+  font-size: 0.86rem;
+  color: var(--ash-muted);
+}
+
+/* Control 1: Edad con regla graduada e indicador numérico */
+.age-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.age-readout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.age-figure-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.age-figure {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--bone-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.age-figure-unit {
+  font-size: 1rem;
+  color: var(--stone-grey);
+}
+
+.age-adjusters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.step-square-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  color: var(--bone-white);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.step-square-btn:hover {
+  background-color: var(--wine-stock);
+  border-color: var(--wine-hover);
+}
+
+.age-number-field {
+  width: 68px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.age-number-field:focus {
+  outline: none;
+  border-color: var(--wine-hover);
+}
+
+.ruler-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tactile-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--wine-press) 0%,
+    var(--wine-press) var(--fill-pct, 30%),
+    var(--surface-raised) var(--fill-pct, 30%),
+    var(--surface-raised) 100%
+  );
+  cursor: pointer;
+}
+
+.tactile-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: var(--bone-white);
+  border: 2px solid var(--wine-stock);
+  cursor: ew-resize;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.tactile-range::-webkit-slider-thumb:hover {
+  transform: scaleY(1.12);
+}
+
+.tactile-range::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: var(--bone-white);
+  border: 2px solid var(--wine-stock);
+  cursor: ew-resize;
+}
+
+.ruler-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--ash-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ruler-tick-btn {
+  background: none;
+  border: none;
+  color: var(--ash-muted);
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.ruler-tick-btn:hover,
+.ruler-tick-btn.is-current {
+  color: var(--bone-white);
+}
+
+/* Control 2: Producto frecuente — mosaico tipográfico con cortina vino animada */
+.product-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .product-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.product-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 7px;
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  text-align: left;
+  cursor: pointer;
+  z-index: 1;
+  transition: border-color 0.18s ease;
+}
+
+.product-tile:hover {
+  border-color: #3a2b2f;
+}
+
+.product-tile.is-selected {
+  border-color: var(--wine-hover);
+}
+
+.tile-active-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--wine-stock);
+  z-index: -1;
+}
+
+.tile-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bone-white);
+}
+
+.tile-note {
+  font-size: 0.8rem;
+  color: var(--stone-grey);
+  transition: color 0.18s ease;
+}
+
+.product-tile.is-selected .tile-note {
+  color: rgba(242, 236, 233, 0.84);
+}
+
+.custom-product-box {
+  margin-top: 0.75rem;
+}
+
+.clean-text-input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 7px;
+  border: 1px solid #3a2329;
+  background-color: var(--surface-charcoal);
+  color: var(--bone-white);
+}
+
+.clean-text-input:focus {
+  outline: none;
+  border-color: var(--wine-hover);
+}
+
+/* Controles 3 y 4 en fila doble: Género y Nivel educativo con bloques deslizantes */
+.demographics-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2rem;
+  padding: 1.85rem 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+@media (max-width: 720px) {
+  .demographics-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.segmented-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.segment-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.78rem 1rem;
+  border-radius: 7px;
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  text-align: left;
+  cursor: pointer;
+  z-index: 1;
+  transition: border-color 0.18s ease;
+}
+
+.segment-option:hover {
+  border-color: #3a2b2f;
+}
+
+.segment-option.is-selected {
+  border-color: var(--wine-hover);
+}
+
+.segment-option-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.segment-option-meta {
+  font-size: 0.8rem;
+  color: var(--ash-muted);
+}
+
+.segment-option.is-selected .segment-option-meta {
+  color: rgba(242, 236, 233, 0.82);
+}
+
+/* Control 5: Tipo de cliente — selector editorial amplio */
+.segment-choice-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .segment-choice-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.client-class-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.25rem 1.3rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  text-align: left;
+  cursor: pointer;
+  z-index: 1;
+  transition: border-color 0.18s ease;
+}
+
+.client-class-btn:hover {
+  border-color: #3e282d;
+}
+
+.client-class-btn.is-selected {
+  border-color: var(--wine-hover);
+}
+
+.client-class-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.client-class-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.client-class-code {
+  font-size: 0.8rem;
+  color: var(--stone-grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.client-class-btn.is-selected .client-class-code,
+.client-class-btn.is-selected .client-class-desc {
+  color: rgba(242, 236, 233, 0.86);
+}
+
+.client-class-desc {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--stone-grey);
+}
+
+/* Barra inferior de guardado y mensajes claros */
+.submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.85rem;
+}
+
+.primary-wine-btn {
+  border: 1px solid var(--wine-hover);
+  background-color: var(--wine-stock);
+  color: var(--bone-white);
+  padding: 0.82rem 1.6rem;
+  border-radius: 7px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.primary-wine-btn:hover {
+  background-color: var(--wine-press);
+}
+
+.primary-wine-btn:active {
+  transform: scale(0.985);
+}
+
+.quiet-text-btn {
+  border: none;
+  background: transparent;
+  color: var(--stone-grey);
+  font-size: 0.88rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(163, 152, 154, 0.35);
+  transition: color 0.15s ease;
+}
+
+.quiet-text-btn:hover {
+  color: var(--bone-white);
+}
+
+.outline-action-btn {
+  border: 1px solid var(--rule-dark);
+  background-color: var(--surface-charcoal);
+  color: var(--bone-white);
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.outline-action-btn:hover:not(:disabled) {
+  border-color: var(--wine-hover);
+  background-color: #1f1719;
+}
+
+.outline-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.feedback-notice {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 7px;
+  border-left: 3px solid var(--wine-hover);
+  background-color: var(--surface-charcoal);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.feedback-notice.is-error {
+  border-left-color: #d9485f;
+  color: #f5cfd5;
+}
+
+/* Vista Base de Datos y Analítica Editorial */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 720px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metric-cell {
+  padding: 1.25rem 1rem 1.25rem 0;
+  border-right: 1px solid var(--rule-dark);
+}
+
+.metric-cell:not(:first-child) {
+  padding-left: 1.25rem;
+}
+
+.metric-cell:last-child {
+  border-right: none;
+}
+
+@media (max-width: 720px) {
+  .metric-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .metric-cell:nth-child(3) {
+    padding-left: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .metric-cell:nth-child(4) {
+    border-top: 1px solid var(--rule-dark);
+  }
+}
+
+.metric-caption {
+  font-size: 0.82rem;
+  color: var(--stone-grey);
+}
+
+.metric-number {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-note {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--ash-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-tab {
+  border: 1px solid var(--rule-dark);
+  background: transparent;
+  color: var(--stone-grey);
+  padding: 0.38rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-tab:hover {
+  color: var(--bone-white);
+  border-color: #3a3133;
+}
+
+.filter-tab.is-active {
+  background-color: var(--wine-stock);
+  border-color: var(--wine-hover);
+  color: var(--bone-white);
+}
+
+.export-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--stone-grey);
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+}
+
+.checkbox-row input {
+  accent-color: var(--wine-press);
+  width: 15px;
+  height: 15px;
+}
+
+.records-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.records-table th {
+  padding: 0.8rem 0.75rem;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--stone-grey);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.records-table td {
+  padding: 0.82rem 0.75rem;
+  border-bottom: 1px solid #181516;
+  color: var(--bone-white);
+}
+
+.records-table tbody tr:hover {
+  background-color: var(--surface-charcoal);
+}
+
+.origin-tag {
+  font-size: 0.78rem;
+  color: var(--stone-grey);
+}
+
+.origin-tag.is-new {
+  color: #f09aa9;
+  font-weight: 600;
+}
+
+.segment-pill {
+  display: inline-block;
+  padding: 0.18rem 0.58rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.segment-pill.is-study {
+  background-color: var(--wine-stock);
+  color: var(--bone-white);
+}
+
+.segment-pill.is-leisure {
+  background-color: var(--surface-raised);
+  color: var(--stone-grey);
+}
+
+.row-delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--ash-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.row-delete-btn:hover {
+  color: #f08c9d;
+  text-decoration: underline;
+}
+
+.python-block {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  border-radius: 8px;
+  background-color: var(--surface-charcoal);
+  border: 1px solid var(--rule-dark);
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--bone-white);
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
