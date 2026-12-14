@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actualiza el enlace en el menú superior del sitio web -->
+    <record id="menu_website_evaluacion_cliente" model="website.menu">
+        <field name="name">Registro T1B</field>
+        <field name="url">/t1b</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">55</field>
+    </record>
+
+    <!-- Formulario público Tambopata Hub para generar datos de T1B.ipynb -->
+    <template id="website_t1b_form_template" name="Registro de Datos T1B - Tambopata Hub">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure py-5 th-bg-surface">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-7 col-md-9">
+                            <div class="card th-card shadow-sm">
+                                <div class="card-header th-card-header p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div>
+                                        <span class="th-hero-badge mb-2">Tambopata Hub · Madre de Dios</span>
+                                        <h1 class="h4 mb-1 fw-bold">Registro de Perfil de Cliente (T1B)</h1>
+                                        <p class="mb-0 text-white-50 small">
+                                            Completa tus preferencias de compra para alimentar el dataset de <code style="color: #B4F000;">T1B.ipynb</code>.
+                                        </p>
+                                    </div>
+                                    <span class="badge fs-6 px-3 py-2" style="background-color: #B4F000; color: #0D2535;">
+                                        Total: <t t-out="total_records"/>
+                                    </span>
+                                </div>
+
+                                <div class="card-body p-4 bg-white">
+                                    <t t-if="saved and last_record">
+                                        <div class="alert alert-success border-0 shadow-sm" role="alert">
+                                            <div class="fw-bold mb-1">
+                                                <i class="fa fa-check-circle me-1"/>Registro #<t t-out="last_record.id"/> guardado correctamente
+                                            </div>
+                                            <div class="small">
+                                                Edad: <strong><t t-out="last_record.edad"/></strong> ·
+                                                Producto: <strong><t t-out="last_record.producto_frecuente"/></strong> ·
+                                                Género: <strong><t t-out="last_record.genero"/></strong> ·
+                                                Nivel: <strong><t t-out="last_record.nivel_educativo"/></strong> ·
+                                                Tipo: <strong><t t-out="'Estudio (1)' if last_record.tipo_cliente == '1' else 'Diversión (0)'"/></strong>
+                                            </div>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="errors">
+                                        <div class="alert alert-danger" role="alert">
+                                            <ul class="mb-0">
+                                                <t t-foreach="errors" t-as="err">
+                                                    <li><t t-out="err"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </t>
+
+                                    <form action="/t1b" method="post" class="row g-3">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <div class="col-md-4">
+                                            <label for="edad" class="form-label fw-semibold">Edad *</label>
+                                            <input type="number"
+                                                   id="edad"
+                                                   name="edad"
+                                                   min="10"
+                                                   max="100"
+                                                   required="required"
+                                                   class="form-control"
+                                                   placeholder="Ej. 24"
+                                                   t-att-value="form_values.get('edad', '')"/>
+                                        </div>
+
+                                        <div class="col-md-8">
+                                            <label for="producto_frecuente" class="form-label fw-semibold">Producto frecuente *</label>
+                                            <select id="producto_frecuente" name="producto_frecuente" required="required" class="form-select">
+                                                <option value="">Selecciona un producto...</option>
+                                                <t t-foreach="productos" t-as="p">
+                                                    <option t-att-value="p[0]"
+                                                            t-att-selected="form_values.get('producto_frecuente') == p[0] and 'selected' or None">
+                                                        <t t-out="p[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="genero" class="form-label fw-semibold">Género *</label>
+                                            <select id="genero" name="genero" required="required" class="form-select">
+                                                <option value="">Selecciona género...</option>
+                                                <t t-foreach="generos" t-as="g">
+                                                    <option t-att-value="g[0]"
+                                                            t-att-selected="form_values.get('genero') == g[0] and 'selected' or None">
+                                                        <t t-out="g[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="nivel_educativo" class="form-label fw-semibold">Nivel educativo *</label>
+                                            <select id="nivel_educativo" name="nivel_educativo" required="required" class="form-select">
+                                                <option value="">Selecciona nivel...</option>
+                                                <t t-foreach="niveles" t-as="n">
+                                                    <option t-att-value="n[0]"
+                                                            t-att-selected="form_values.get('nivel_educativo') == n[0] and 'selected' or None">
+                                                        <t t-out="n[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold d-block">Tipo de cliente (Etiqueta para entrenamiento) *</label>
+                                            <div class="row g-2">
+                                                <t t-foreach="tipos" t-as="t">
+                                                    <div class="col-sm-6">
+                                                        <label class="th-choice-card w-100 d-flex align-items-center gap-2 mb-0" t-att-for="'tipo_' + t[0]">
+                                                            <input class="form-check-input mt-0"
+                                                                   type="radio"
+                                                                   name="tipo_cliente"
+                                                                   t-att-id="'tipo_' + t[0]"
+                                                                   t-att-value="t[0]"
+                                                                   required="required"
+                                                                   t-att-checked="form_values.get('tipo_cliente') == t[0] and 'checked' or None"/>
+                                                            <span class="fw-semibold"><t t-out="t[1]"/></span>
+                                                        </label>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 pt-2 d-flex gap-2 flex-wrap align-items-center">
+                                            <button type="submit" class="btn btn-th-lime px-4">
+                                                Guardar registro
+                                            </button>
+                                            <a href="/t1b/export.csv" class="btn btn-outline-dark">
+                                                Descargar CSV (<t t-out="total_records"/>)
+                                            </a>
+                                            <a href="/t1b/export.json" class="btn btn-outline-secondary" target="_blank">
+                                                Ver JSON
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="card-footer bg-light px-4 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+                                    <span class="text-muted">¿Necesitas ayuda? Escríbenos directo:</span>
+                                    <a href="https://wa.me/51950736562?text=Hola%20Tambopata%20Hub%2C%20tengo%20una%20consulta%20sobre%20el%20registro"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="fw-bold text-decoration-none"
+                                       style="color: #0D2535;">
+                                        <i class="fa fa-whatsapp me-1" style="color: #16A34A;"/>+51 950 736 562
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Tambopata Hub">
+  <defs>
+    <linearGradient id="thLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4FF33"/>
+      <stop offset="55%" stop-color="#B4F000"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem badge -->
+  <rect x="4" y="6" width="52" height="52" rx="14" fill="#0D2535" stroke="#B4F000" stroke-width="2.5"/>
+  <!-- Stylized river curve (Rio Madre de Dios) -->
+  <path d="M12 43 C 22 35, 34 49, 48 37" fill="none" stroke="url(#thLimeGrad)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Monogram TH -->
+  <path d="M16 18 H32 M24 18 V34" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M35 18 V34 M44 18 V34 M35 26 H44" fill="none" stroke="#B4F000" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Brand text -->
+  <text x="68" y="32" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">
+    Tambopata <tspan fill="#B4F000">Hub</tspan>
+  </text>
+  <text x="68" y="49" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#94D2BD" letter-spacing="1.2">
+    MADRE DE DIOS · PERÚ
+  </text>
+</svg>

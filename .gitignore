@@ -1,11 +1,37 @@
-node_modules
-dist
-dist-ssr
-.vercel
+# Entornos virtuales de Python
+.venv/
+venv/
+ENV/
+env/
+
+# Caché y compilados de Python / Odoo
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Artefactos serializados de Machine Learning (se conserva .gitkeep)
+*.pkl
+*.joblib
+!ml_pipeline/artifacts/.gitkeep
+
+# Checkpoints de Jupyter Notebook
+.ipynb_checkpoints/
+
+# Variables de entorno y logs
 .env
 .env.*
 !.env.example
-*.local
 *.log
+*.local
+
+# Dependencias y artefactos web / sistema
+node_modules/
+dist/
+dist-ssr/
+.vercel/
 .DS_Store
-.venv
+Thumbs.db

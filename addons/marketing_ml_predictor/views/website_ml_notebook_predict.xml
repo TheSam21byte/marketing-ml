@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enlaces en el menú superior de Tambopata Hub Website -->
+    <record id="menu_website_t1b_predecir" model="website.menu">
+        <field name="name">Predecir IA</field>
+        <field name="url">/predecir</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">56</field>
+    </record>
+
+    <record id="menu_website_t1b_notebook" model="website.menu">
+        <field name="name">Notebook ML</field>
+        <field name="url">/notebook</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">57</field>
+    </record>
+
+    <!-- Página 1: Predictor público del modelo entrenado (/predecir) -->
+    <template id="website_t1b_predict_template" name="Predictor IA - Tambopata Hub">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure py-5 th-bg-surface">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="card th-card shadow-sm">
+                                <div class="card-header th-card-header p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div>
+                                        <span class="th-hero-badge mb-2">Modelo Entrenado · Scikit-Learn</span>
+                                        <h1 class="h4 mb-1 fw-bold">Predictor de Perfil de Cliente (Tambopata Hub)</h1>
+                                        <p class="mb-0 text-white-50 small">
+                                            Ingresa 4 datos del cliente y el modelo entrenado predecirá si su perfil es <strong>Estudio</strong> o <strong>Diversión</strong>.
+                                        </p>
+                                    </div>
+                                    <t t-if="model_info.get('exists')">
+                                        <span class="badge fs-6 px-3 py-2" style="background-color: #B4F000; color: #0D2535;">
+                                            Modelo activo
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="badge bg-danger fs-6 px-3 py-2">Modelo no encontrado</span>
+                                    </t>
+                                </div>
+
+                                <div class="card-body p-4 bg-white">
+                                    <t t-if="errors">
+                                        <div class="alert alert-danger" role="alert">
+                                            <ul class="mb-0">
+                                                <t t-foreach="errors" t-as="err">
+                                                    <li><t t-out="err"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="prediction">
+                                        <div class="p-4 rounded-3 mb-4" style="background-color: #F4FCE3; border: 2px solid #0D2535;">
+                                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                                <div>
+                                                    <div class="text-uppercase small fw-bold text-muted">Resultado de la Predicción ML</div>
+                                                    <h2 class="h3 fw-bold mb-0" style="color: #0D2535;">
+                                                        Perfil: <t t-out="prediction['label']"/>
+                                                    </h2>
+                                                </div>
+                                                <span class="badge fs-6 px-3 py-2"
+                                                      t-att-style="'background-color: #B4F000; color: #0D2535;' if prediction['prediccion'] == '1' else 'background-color: #14B8A6; color: #FFFFFF;'">
+                                                    Confianza: <t t-out="prediction['confianza']"/>%
+                                                </span>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                                    <span>Probabilidad Estudio (1)</span>
+                                                    <span><t t-out="prediction['prob_estudio']"/>%</span>
+                                                </div>
+                                                <div class="progress" style="height: 10px;">
+                                                    <div class="progress-bar" role="progressbar"
+                                                         t-attf-style="width: #{prediction['prob_estudio']}%; background-color: #84CC16;"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                                    <span>Probabilidad Diversión (0)</span>
+                                                    <span><t t-out="prediction['prob_diversion']"/>%</span>
+                                                </div>
+                                                <div class="progress" style="height: 10px;">
+                                                    <div class="progress-bar" role="progressbar"
+                                                         t-attf-style="width: #{prediction['prob_diversion']}%; background-color: #14B8A6;"/>
+                                                </div>
+                                            </div>
+
+                                            <p class="small mb-0">
+                                                <strong>Recomendación Tambopata Hub:</strong>
+                                                <t t-out="prediction['recomendacion']"/>
+                                            </p>
+                                        </div>
+                                    </t>
+
+                                    <form action="/predecir" method="post" class="row g-3">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <div class="col-md-4">
+                                            <label for="edad" class="form-label fw-semibold">Edad *</label>
+                                            <input type="number"
+                                                   id="edad"
+                                                   name="edad"
+                                                   min="10"
+                                                   max="100"
+                                                   required="required"
+                                                   class="form-control"
+                                                   placeholder="Ej. 24"
+                                                   t-att-value="form_values.get('edad', '')"/>
+                                        </div>
+
+                                        <div class="col-md-8">
+                                            <label for="producto_frecuente" class="form-label fw-semibold">Producto frecuente *</label>
+                                            <select id="producto_frecuente" name="producto_frecuente" required="required" class="form-select">
+                                                <option value="">Selecciona un producto...</option>
+                                                <t t-foreach="productos" t-as="p">
+                                                    <option t-att-value="p[0]"
+                                                            t-att-selected="form_values.get('producto_frecuente') == p[0] and 'selected' or None">
+                                                        <t t-out="p[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="genero" class="form-label fw-semibold">Género *</label>
+                                            <select id="genero" name="genero" required="required" class="form-select">
+                                                <option value="">Selecciona género...</option>
+                                                <t t-foreach="generos" t-as="g">
+                                                    <option t-att-value="g[0]"
+                                                            t-att-selected="form_values.get('genero') == g[0] and 'selected' or None">
+                                                        <t t-out="g[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="nivel_educativo" class="form-label fw-semibold">Nivel educativo *</label>
+                                            <select id="nivel_educativo" name="nivel_educativo" required="required" class="form-select">
+                                                <option value="">Selecciona nivel...</option>
+                                                <t t-foreach="niveles" t-as="n">
+                                                    <option t-att-value="n[0]"
+                                                            t-att-selected="form_values.get('nivel_educativo') == n[0] and 'selected' or None">
+                                                        <t t-out="n[1]"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 pt-2 d-flex gap-2 flex-wrap">
+                                            <button type="submit" class="btn btn-th-lime px-4">
+                                                Predecir perfil con IA
+                                            </button>
+                                            <a href="/notebook" class="btn btn-outline-dark">
+                                                Ver Notebook de Entrenamiento
+                                            </a>
+                                            <a href="/t1b" class="btn btn-outline-secondary">
+                                                Registrar nuevo dato
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="card-footer bg-light px-4 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2 small text-muted">
+                                    <span>
+                                        Artefacto: <code>modelo_t1b.pkl</code>
+                                        <t t-if="model_info.get('updated_at')"> · Actualizado: <t t-out="model_info['updated_at']"/></t>
+                                    </span>
+                                    <a href="https://wa.me/51950736562?text=Hola%20Tambopata%20Hub%2C%20prob%C3%A9%20el%20predictor%20IA"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="fw-bold text-decoration-none"
+                                       style="color: #0D2535;">
+                                        <i class="fa fa-whatsapp me-1" style="color: #16A34A;"/>+51 950 736 562
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Página 2: Visor Web del Notebook Python ml_predict.ipynb (/notebook) -->
+    <template id="website_t1b_notebook_template" name="Notebook ML - Tambopata Hub">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure py-5 th-bg-surface">
+                <div class="container">
+                    <!-- Cabecera del Notebook -->
+                    <div class="card th-card shadow-sm mb-4">
+                        <div class="card-header th-card-header p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <span class="th-hero-badge mb-2">Jupyter Notebook Integrado en Odoo</span>
+                                <h1 class="h3 mb-1 fw-bold">
+                                    Entrenamiento y Métricas — <code style="color: #B4F000;"><t t-out="notebook['filename']"/></code>
+                                </h1>
+                                <p class="mb-0 text-white-50 small">
+                                    Visualización directa de las celdas, código Python, reporte de clasificación, matriz de confusión, curva ROC y matriz de correlación.
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="/predecir" class="btn btn-th-lime">
+                                    Probar Predictor IA
+                                </a>
+                                <a href="/notebook/download" class="btn btn-th-outline-lime">
+                                    Descargar .ipynb
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body py-3 px-4 bg-white d-flex justify-content-between flex-wrap gap-3 small text-muted">
+                            <span>
+                                <strong>Notebook actualizado:</strong> <t t-out="notebook['updated_at'] or 'No encontrado'"/>
+                            </span>
+                            <span>
+                                <strong>Modelo <code>modelo_t1b.pkl</code>:</strong>
+                                <t t-if="model_info.get('exists')">Activo (<t t-out="model_info['updated_at']"/>)</t>
+                                <t t-else="">Pendiente de generar</t>
+                            </span>
+                            <span>
+                                <strong>Registros en Odoo:</strong> <t t-out="total_records"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <t t-if="not notebook['exists']">
+                        <div class="alert alert-warning">
+                            No se encontró el archivo <code>ml_pipeline/notebooks/ml_predict.ipynb</code>.
+                        </div>
+                    </t>
+
+                    <!-- Renderizado de celdas del Notebook -->
+                    <div class="d-flex flex-column gap-3">
+                        <t t-foreach="notebook['cells']" t-as="cell">
+                            <t t-if="cell['type'] == 'markdown'">
+                                <div class="card th-card shadow-sm">
+                                    <div class="card-body p-4 bg-white">
+                                        <t t-out="cell['html']"/>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <t t-elif="cell['type'] == 'code'">
+                                <div class="card th-card shadow-sm">
+                                    <div class="px-3 py-2 small fw-bold d-flex justify-content-between align-items-center"
+                                         style="background-color: #0D2535; color: #B4F000;">
+                                        <span>In [<t t-out="cell['execution_count']"/>]:</span>
+                                        <span class="text-white-50 fw-normal">Python 3 · Scikit-Learn / Matplotlib</span>
+                                    </div>
+                                    <pre class="m-0 p-3 small"
+                                         style="background-color: #111827; color: #E5E7EB; overflow-x: auto; font-family: Consolas, Monaco, monospace;"><code><t t-out="cell['source']"/></code></pre>
+
+                                    <t t-if="cell['stdout']">
+                                        <div class="px-3 py-1 small fw-semibold border-top" style="background-color: #F8FAFC; color: #475569;">
+                                            Salida (stdout)
+                                        </div>
+                                        <pre class="m-0 p-3 small bg-white border-top"
+                                             style="color: #0F172A; overflow-x: auto; font-family: Consolas, Monaco, monospace;"><t t-out="cell['stdout']"/></pre>
+                                    </t>
+
+                                    <t t-if="cell['images']">
+                                        <div class="p-3 bg-white border-top text-center">
+                                            <t t-foreach="cell['images']" t-as="img_src">
+                                                <img t-att-src="img_src"
+                                                     alt="Gráfico Matplotlib del Notebook"
+                                                     class="img-fluid rounded border shadow-sm my-2"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

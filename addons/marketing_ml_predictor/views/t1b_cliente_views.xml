@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista (Odoo 18 usa <list>) -->
+    <record id="view_t1b_cliente_list" model="ir.ui.view">
+        <field name="name">t1b.cliente.list</field>
+        <field name="model">t1b.cliente</field>
+        <field name="arch" type="xml">
+            <list string="Registros de Clientes T1B">
+                <header>
+                    <button name="action_predecir_modelo"
+                            string="Predecir seleccionados (ML)"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <field name="id" string="#"/>
+                <field name="edad"/>
+                <field name="producto_frecuente"/>
+                <field name="genero"/>
+                <field name="nivel_educativo"/>
+                <field name="tipo_cliente"
+                       widget="badge"
+                       decoration-info="tipo_cliente == '1'"
+                       decoration-warning="tipo_cliente == '0'"/>
+                <field name="prediccion_modelo"
+                       widget="badge"
+                       decoration-success="prediccion_modelo == '1'"
+                       decoration-muted="prediccion_modelo == '0'"/>
+                <field name="prob_estudio" widget="progressbar"/>
+                <field name="origen"/>
+                <field name="create_date" string="Fecha"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_t1b_cliente_form" model="ir.ui.view">
+        <field name="name">t1b.cliente.form</field>
+        <field name="model">t1b.cliente</field>
+        <field name="arch" type="xml">
+            <form string="Registro de Cliente T1B">
+                <header>
+                    <button name="action_predecir_modelo"
+                            string="Predecir con Modelo ML"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Variables de Entrada (X)">
+                            <field name="edad"/>
+                            <field name="producto_frecuente"/>
+                            <field name="genero"/>
+                            <field name="nivel_educativo"/>
+                        </group>
+                        <group string="Etiqueta Real y Predicción del Modelo">
+                            <field name="tipo_cliente" widget="radio"/>
+                            <field name="prediccion_modelo"
+                                   readonly="1"
+                                   widget="badge"
+                                   decoration-success="prediccion_modelo == '1'"
+                                   decoration-warning="prediccion_modelo == '0'"/>
+                            <field name="prob_estudio" readonly="1" widget="progressbar"/>
+                            <field name="origen"/>
+                            <field name="create_date" readonly="1" string="Registrado el"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda -->
+    <record id="view_t1b_cliente_search" model="ir.ui.view">
+        <field name="name">t1b.cliente.search</field>
+        <field name="model">t1b.cliente</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Registros T1B">
+                <field name="producto_frecuente"/>
+                <field name="nivel_educativo"/>
+                <filter string="Estudio (1)" name="filter_estudio" domain="[('tipo_cliente', '=', '1')]"/>
+                <filter string="Diversión (0)" name="filter_diversion" domain="[('tipo_cliente', '=', '0')]"/>
+                <separator/>
+                <filter string="Desde Web" name="filter_web" domain="[('origen', '=', 'web')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Tipo de cliente" name="group_tipo" context="{'group_by': 'tipo_cliente'}"/>
+                    <filter string="Predicción ML" name="group_pred" context="{'group_by': 'prediccion_modelo'}"/>
+                    <filter string="Producto frecuente" name="group_producto" context="{'group_by': 'producto_frecuente'}"/>
+                    <filter string="Nivel educativo" name="group_nivel" context="{'group_by': 'nivel_educativo'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acciones -->
+    <record id="action_t1b_cliente" model="ir.actions.act_window">
+        <field name="name">Registros T1B</field>
+        <field name="res_model">t1b.cliente</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aún no hay registros capturados para T1B.ipynb
+            </p>
+            <p>
+                Puedes crear registros aquí o abrir el formulario público en <strong>/t1b</strong>.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_open_t1b_web_form" model="ir.actions.act_url">
+        <field name="name">Abrir Formulario Cliente (/t1b)</field>
+        <field name="url">/t1b</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_open_t1b_predictor" model="ir.actions.act_url">
+        <field name="name">Probar Predictor IA (/predecir)</field>
+        <field name="url">/predecir</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_open_t1b_notebook" model="ir.actions.act_url">
+        <field name="name">Ver Notebook ML (/notebook)</field>
+        <field name="url">/notebook</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_export_t1b_csv" model="ir.actions.act_url">
+        <field name="name">Descargar CSV para T1B.ipynb</field>
+        <field name="url">/t1b/export.csv</field>
+        <field name="target">self</field>
+    </record>
+
+    <!-- Menú superior en Odoo Backend -->
+    <menuitem id="menu_t1b_root"
+              name="Dataset T1B"
+              sequence="25"/>
+
+    <menuitem id="menu_t1b_clientes"
+              name="Registros"
+              parent="menu_t1b_root"
+              action="action_t1b_cliente"
+              sequence="10"/>
+
+    <menuitem id="menu_t1b_predictor"
+              name="Predictor IA"
+              parent="menu_t1b_root"
+              action="action_open_t1b_predictor"
+              sequence="15"/>
+
+    <menuitem id="menu_t1b_notebook"
+              name="Ver Notebook ML"
+              parent="menu_t1b_root"
+              action="action_open_t1b_notebook"
+              sequence="20"/>
+
+    <menuitem id="menu_t1b_web_form"
+              name="Formulario Cliente"
+              parent="menu_t1b_root"
+              action="action_open_t1b_web_form"
+              sequence="25"/>
+
+    <menuitem id="menu_t1b_export_csv"
+              name="Exportar CSV"
+              parent="menu_t1b_root"
+              action="action_export_t1b_csv"
+              sequence="30"/>
+</odoo>

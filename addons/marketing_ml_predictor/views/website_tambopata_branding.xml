@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Reemplazar el bloque de teléfono/correo del encabezado por WhatsApp directo (sin correo) -->
+    <template id="tambopata_header_whatsapp" inherit_id="website.header_text_element" name="Tambopata Hub Header WhatsApp">
+        <xpath expr="//li" position="replace">
+            <li t-attf-class="#{_item_class} d-flex align-items-center">
+                <a href="https://wa.me/51950736562?text=Hola%20Tambopata%20Hub%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="th-wa-pill"
+                   title="Escríbenos por WhatsApp">
+                    <i class="fa fa-whatsapp" aria-hidden="true"/>
+                    <span class="o_force_ltr">+51 950 736 562</span>
+                </a>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- 2. Footer personalizado Tambopata Hub (Madre de Dios · Solo WhatsApp, sin correo) -->
+    <template id="tambopata_footer" inherit_id="website.footer_custom" name="Tambopata Hub Footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo th-footer" t-ignore="true" t-if="not no_footer">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4 align-items-start">
+                            <div class="col-lg-5">
+                                <img src="/marketing_ml_predictor/static/src/img/tambopata_hub_logo.svg"
+                                     alt="Tambopata Hub"
+                                     style="height: 48px; width: auto;"
+                                     class="mb-3"/>
+                                <p class="small mb-2 text-white-50">
+                                    Tecnología, estilo y planes desde el corazón de la Amazonía.
+                                    Conectamos productos de estudio y entretenimiento para jóvenes de Puerto Maldonado y Madre de Dios.
+                                </p>
+                                <span class="badge rounded-pill" style="background-color: rgba(180,240,0,0.16); color: #B4F000; border: 1px solid rgba(180,240,0,0.4);">
+                                    Puerto Maldonado · Madre de Dios, Perú
+                                </span>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <h5 class="h6 mb-3">Explorar</h5>
+                                <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                                    <li><a href="/">Inicio</a></li>
+                                    <li><a href="/t1b">Registrar Perfil (T1B)</a></li>
+                                    <li><a href="/predecir">Predecir con IA</a></li>
+                                    <li><a href="/notebook">Ver Notebook ML</a></li>
+                                    <li><a href="/t1b/export.csv">Descargar Dataset CSV</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <h5 class="h6 mb-3">Contacto directo</h5>
+                                <p class="small text-white-50 mb-3">
+                                    ¿Consultas sobre pedidos, eventos o tecnología? Escríbenos directo por WhatsApp:
+                                </p>
+                                <a href="https://wa.me/51950736562?text=Hola%20Tambopata%20Hub%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="th-wa-pill">
+                                    <i class="fa fa-whatsapp" aria-hidden="true"/>
+                                    <span class="o_force_ltr">+51 950 736 562</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- 3. Portada Tambopata Hub en la página de inicio (/) -->
+    <template id="tambopata_homepage" inherit_id="website.homepage" name="Tambopata Hub Inicio">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure">
+                <!-- Hero -->
+                <section class="th-hero py-5">
+                    <div class="container py-4">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-7">
+                                <div class="th-hero-badge mb-3">
+                                    <i class="fa fa-bolt" aria-hidden="true"/>
+                                    <span>Puerto Maldonado · Madre de Dios, Perú</span>
+                                </div>
+                                <h1 class="display-5 fw-bold mb-3">
+                                    Tecnología, estilo y planes en
+                                    <span class="th-accent-text">Tambopata Hub</span>
+                                </h1>
+                                <p class="lead text-white-50 mb-4">
+                                    Tu punto juvenil en Madre de Dios para equiparte en tus estudios o disfrutar tu tiempo libre.
+                                    Cuéntanos qué compras con más frecuencia y ayúdanos a personalizar tus ofertas.
+                                </p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="/predecir" class="btn btn-th-lime btn-lg px-4">
+                                        Predecir perfil con IA
+                                    </a>
+                                    <a href="/notebook" class="btn btn-th-outline-lime btn-lg px-4">
+                                        Ver Notebook ML
+                                    </a>
+                                    <a href="/t1b" class="btn btn-outline-light btn-lg px-4">
+                                        Registrar dato T1B
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(180,240,0,0.35);">
+                                    <img src="/marketing_ml_predictor/static/src/img/tambopata_hub_logo.svg"
+                                         alt="Tambopata Hub"
+                                         class="img-fluid mb-3"
+                                         style="max-height: 60px;"/>
+                                    <p class="small text-white-50 mb-3">
+                                        Nuestras dos líneas principales para la comunidad joven amazónica:
+                                    </p>
+                                    <div class="mb-3">
+                                        <div class="small fw-bold th-accent-text text-uppercase mb-2">Modo Estudio</div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-light text-dark">Libros</span>
+                                            <span class="badge bg-light text-dark">Cursos online</span>
+                                            <span class="badge bg-light text-dark">Laptop</span>
+                                            <span class="badge bg-light text-dark">Tablet</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small fw-bold text-uppercase mb-2" style="color: #5EEAD4;">Modo Diversión</div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-light text-dark">Videojuegos</span>
+                                            <span class="badge bg-light text-dark">Ropa</span>
+                                            <span class="badge bg-light text-dark">Conciertos</span>
+                                            <span class="badge bg-light text-dark">Viajes</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección de categorías -->
+                <section class="th-bg-surface py-5">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card th-card shadow-sm h-100">
+                                    <div class="card-body p-4">
+                                        <span class="th-pill-tag mb-3">Categoría Estudio</span>
+                                        <h2 class="h4 fw-bold mb-2">Impulsa tu carrera</h2>
+                                        <p class="text-muted mb-3">
+                                            Libros técnicos y universitarios, cursos online certificados, laptops y tablets con entrega rápida en Puerto Maldonado.
+                                        </p>
+                                        <a href="/t1b" class="fw-bold text-decoration-none" style="color: #0D2535;">
+                                            Registrar preferencia →
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card th-card shadow-sm h-100">
+                                    <div class="card-body p-4">
+                                        <span class="th-pill-tag th-pill-tag-teal mb-3">Categoría Diversión</span>
+                                        <h2 class="h4 fw-bold mb-2">Vive la selva y tu estilo</h2>
+                                        <p class="text-muted mb-3">
+                                            Videojuegos, ropa urbana, entradas a conciertos y escapadas turísticas por Tambopata y todo el Perú.
+                                        </p>
+                                        <a href="/t1b" class="fw-bold text-decoration-none" style="color: #0D2535;">
+                                            Registrar preferencia →
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

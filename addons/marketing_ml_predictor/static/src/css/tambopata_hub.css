@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Tambopata Hub — Paleta Juvenil Vibrante (Verde Lima + Petróleo + Turquesa)
+   Puerto Maldonado, Madre de Dios · Perú
+   ========================================================================== */
+
+:root {
+    --th-lime: #B4F000;
+    --th-lime-hover: #9ED600;
+    --th-lime-soft: #E9FDB0;
+    --th-petrol: #0D2535;
+    --th-petrol-mid: #13344A;
+    --th-teal: #14B8A6;
+    --th-surface: #F4FCE3;
+    --th-ink: #0B1F2C;
+}
+
+/* Navbar principal */
+header#top .navbar,
+header#top.o_header_standard {
+    background-color: var(--th-petrol) !important;
+    border-bottom: 3px solid var(--th-lime);
+}
+
+header#top .navbar .nav-link,
+header#top .navbar .navbar-brand,
+header#top .navbar .o_nav-link_secondary {
+    color: #F8FAFC !important;
+    font-weight: 600;
+}
+
+header#top .navbar .nav-link:hover,
+header#top .navbar .nav-link.active {
+    color: var(--th-lime) !important;
+}
+
+header#top .navbar-toggler {
+    border-color: rgba(180, 240, 0, 0.5);
+    color: var(--th-lime);
+}
+
+/* Botón WhatsApp en header */
+.th-wa-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--th-lime) !important;
+    color: var(--th-petrol) !important;
+    font-weight: 700 !important;
+    padding: 0.42rem 0.9rem !important;
+    border-radius: 999px;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.th-wa-pill:hover {
+    background-color: #C8FF2E !important;
+    color: var(--th-petrol) !important;
+    transform: translateY(-1px);
+}
+
+.th-wa-pill i.fa-whatsapp {
+    font-size: 1.1rem;
+}
+
+/* Botones principales marca */
+.btn-th-lime {
+    background-color: var(--th-lime);
+    border-color: var(--th-lime);
+    color: var(--th-petrol);
+    font-weight: 700;
+}
+
+.btn-th-lime:hover,
+.btn-th-lime:focus {
+    background-color: var(--th-lime-hover);
+    border-color: var(--th-lime-hover);
+    color: var(--th-petrol);
+}
+
+.btn-th-outline-lime {
+    background-color: transparent;
+    border: 2px solid var(--th-lime);
+    color: var(--th-lime);
+    font-weight: 700;
+}
+
+.btn-th-outline-lime:hover {
+    background-color: var(--th-lime);
+    color: var(--th-petrol);
+}
+
+/* Hero principal (Homepage) */
+.th-hero {
+    background: linear-gradient(135deg, var(--th-petrol) 0%, var(--th-petrol-mid) 62%, #0F4C5C 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.th-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(180, 240, 0, 0.16);
+    border: 1px solid rgba(180, 240, 0, 0.55);
+    color: var(--th-lime);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+}
+
+.th-accent-text {
+    color: var(--th-lime);
+}
+
+/* Superficie y tarjetas */
+.th-bg-surface {
+    background-color: var(--th-surface);
+}
+
+.th-card {
+    border: 1px solid rgba(13, 37, 53, 0.08);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.th-card-header {
+    background: linear-gradient(135deg, var(--th-petrol) 0%, var(--th-petrol-mid) 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--th-lime);
+}
+
+.th-pill-tag {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--th-lime-soft);
+    color: var(--th-petrol);
+}
+
+.th-pill-tag-teal {
+    background-color: rgba(20, 184, 166, 0.14);
+    color: #0F5E55;
+}
+
+/* Radio buttons tipo tarjeta en /t1b */
+.th-choice-card {
+    border: 2px solid #D9E6C3;
+    border-radius: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.th-choice-card:has(input:checked) {
+    border-color: var(--th-petrol);
+    background-color: var(--th-lime-soft);
+}
+
+/* Footer Tambopata Hub */
+.th-footer {
+    background-color: var(--th-petrol) !important;
+    color: #E2E8F0 !important;
+    border-top: 3px solid var(--th-lime);
+}
+
+.th-footer h5 {
+    color: var(--th-lime);
+    font-weight: 700;
+}
+
+.th-footer a {
+    color: #E2E8F0;
+    text-decoration: none;
+}
+
+.th-footer a:hover {
+    color: var(--th-lime);
+}
